@@ -1,0 +1,79 @@
+<resources>
+    <!-- App -->
+    <string name="app_name">NutriWeek</string>
+
+    <!-- Navegación / Genéricos -->
+    <string name="back">Volver</string>
+    <string name="loading">Cargando…</string>
+    <string name="error_generic">Ocurrió un error</string>
+
+    <!-- Login -->
+    <string name="login_title">Iniciar sesión</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Contraseña</string>
+    <string name="login_button">Entrar</string>
+    <string name="login_loading">Ingresando…</string>
+    <string name="create_account_link">Crear cuenta</string>
+    <string name="forgot_password_link">¿Olvidaste tu contraseña?</string>
+    <string name="email_invalid">Formato de email inválido</string>
+    <string name="password_min">Mínimo 6 caracteres</string>
+    <string name="user_not_found">Usuario no existe</string>
+    <string name="wrong_password">Contraseña incorrecta</string>
+
+    <!-- Registro -->
+    <string name="register_title">Crear cuenta</string>
+    <string name="name_label">Nombre</string>
+    <string name="confirm_password_label">Confirmar contraseña</string>
+    <string name="register_button">Registrar</string>
+    <string name="register_loading">Registrando…</string>
+    <string name="name_required">Nombre requerido</string>
+    <string name="passwords_not_match">Las contraseñas no coinciden</string>
+    <string name="account_exists">Ya existe una cuenta con este email</string>
+
+    <!-- Recuperar contraseña -->
+    <string name="recover_title">Recuperar contraseña</string>
+    <string name="recover_button">Enviar instrucciones</string>
+    <string name="recover_loading">Enviando…</string>
+    <string name="recover_sent">Instrucciones enviadas</string>
+    <string name="account_not_found">No existe una cuenta con este email</string>
+
+    <!-- Minuta -->
+    <string name="menu_title">Minuta semanal</string>
+    <string name="day_label_prefix">Día:</string>
+    <string name="select_day_label">Selecciona un día</string>
+    <string name="view_recipe">Ver receta</string>
+    <string name="minutes_suffix">%1$d min</string>
+
+    <!-- Días -->
+    <string name="mon_short">Lun</string>
+    <string name="tue_short">Mar</string>
+    <string name="wed_short">Mié</string>
+    <string name="thu_short">Jue</string>
+    <string name="fri_short">Vie</string>
+
+    <string name="mon_full">Lunes</string>
+    <string name="tue_full">Martes</string>
+    <string name="wed_full">Miércoles</string>
+    <string name="thu_full">Jueves</string>
+    <string name="fri_full">Viernes</string>
+
+    <!-- Receta -->
+    <string name="recipe_fallback_title">Receta</string>
+    <string name="ingredients_title">Ingredientes</string>
+    <string name="steps_title">Pasos</string>
+    <string name="time_difficulty">%1$d min • %2$s</string>
+    <string name="not_found">Receta no encontrada</string>
+
+    <!-- Etiquetas nutricionales -->
+    <string name="tag_vegetariano">Vegetariano</string>
+    <string name="tag_sin_gluten">Sin gluten</string>
+    <string name="tag_bajo_sodio">Bajo sodio</string>
+    <string name="tag_bajo_azucar">Bajo azúcar</string>
+    <string name="tag_alto_proteina">Alto en proteína</string>
+
+    <!-- Accesibilidad / contentDescription -->
+    <string name="cd_back">Volver</string>
+    <string name="cd_day_chip">Día %1$s</string>
+    <string name="cd_tag_badge">Etiqueta %1$s</string>
+    <string name="cd_row_recipe">Fila %1$s, %2$s, %3$d minutos</string>
+</resources>
