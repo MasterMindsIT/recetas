@@ -1,4 +1,4 @@
-package com.nutriweek.app.core.ui
+package com.nutriweek.app.core.iu
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -109,8 +109,8 @@ fun TableRowRecipeItem(
     timeMinutes: Int,
     tags: Set<NutritionTag>,
     onPrimaryAction: () -> Unit,
-    primaryActionLabel: String = "Ver receta",
     modifier: Modifier = Modifier,
+    primaryActionLabel: String = "Ver receta",
     selectedDay: Day? = null
 ) {
     Surface(

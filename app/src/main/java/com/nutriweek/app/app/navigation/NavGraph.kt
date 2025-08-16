@@ -62,7 +62,13 @@ fun AppNavHost(
         composable(Routes.MENU) {
             // TODO: Reemplazar por feature_menu/ui/MenuScreen
             MenuScreen(
-                onNavigateToRecipe = { id -> navController.navigate(Routes.recipe(id)) }
+                onNavigateToRecipe = { id -> navController.navigate(Routes.recipe(id)) },
+                onLogout = {
+                    navController.navigate(Routes.LOGIN) {
+                        launchSingleTop = true
+                        popUpTo(Routes.MENU) { inclusive = true }
+                    }
+                }
             )
         }
 

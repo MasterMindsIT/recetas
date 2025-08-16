@@ -1,10 +1,12 @@
 package com.nutriweek.app.feature_menu.ui
-
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -18,18 +20,23 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nutriweek.app.core.model.Day
 import com.nutriweek.app.core.model.Day.Companion.WEEKDAYS
-import com.nutriweek.app.core.ui.WeeklyMenuTable
+import com.nutriweek.app.core.iu.WeeklyMenuTable
 import com.nutriweek.app.feature_menu.presentation.MenuViewModel
 import com.nutriweek.app.R
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
+import com.nutriweek.app.core.ui.ConfirmDialog
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenuScreen(
     onNavigateToRecipe: (id: String) -> Unit,
     modifier: Modifier = Modifier,
-    vm: MenuViewModel = viewModel()
+    vm: MenuViewModel = viewModel(),
+    onLogout: () -> Unit
 ) {
     val uiState by vm.uiState.collectAsStateWithLifecycle()
+    var showLogoutConfirm by remember { mutableStateOf(false) }
 
     // Recoger evento de navegación one-shot desde el VM
     LaunchedEffect(Unit) {
@@ -41,7 +48,12 @@ fun MenuScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.menu_title)) }
+                title = { Text(stringResource(R.string.menu_title)) },
+                actions = {
+                    IconButton(onClick = { showLogoutConfirm = true }) {
+                        Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = stringResource(R.string.back))
+                    }
+                }
             )
         }
     ) { padding ->
@@ -70,6 +82,19 @@ fun MenuScreen(
             )
         }
     }
+    if (showLogoutConfirm) {
+        ConfirmDialog(
+            title = "Cerrar sesión",
+            message = "¿Seguro que quieres cerrar sesión?",
+            confirmLabel = "Sí",
+            cancelLabel = "No",
+            onConfirm = {
+                showLogoutConfirm = false
+                onLogout()
+            },
+            onCancel = { showLogoutConfirm = false }
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -80,6 +105,7 @@ private fun DaySelectorRow(
     modifier: Modifier = Modifier
 ) {
     var expanded by remember { mutableStateOf(false) }
+
 
     Row(
         modifier = modifier,
@@ -101,7 +127,7 @@ private fun DaySelectorRow(
                     label = { Text("Selecciona un día") },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                     modifier = Modifier
-                        .menuAnchor()
+                        .menuAnchor(MenuAnchorType.PrimaryEditable)
                         .fillMaxWidth()
                 )
                 ExposedDropdownMenu(

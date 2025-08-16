@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nutriweek.app.R
+import com.nutriweek.app.core.ui.InfoDialog
 import com.nutriweek.app.core.ui.PrimaryButton
 import com.nutriweek.app.core.ui.StandardTextField
 import com.nutriweek.app.feature_auth.presentation.RecoverViewModel
@@ -22,9 +23,12 @@ fun RecoverScreen(
     vm: RecoverViewModel = viewModel()
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
-
-    LaunchedEffect(Unit) {
-        vm.backToLogin.collect { onBackToLogin() }
+    var showDialog by remember { mutableStateOf(false) }
+    val recoverSentText = stringResource(R.string.recover_sent)
+    LaunchedEffect(ui.message) {
+        if (ui.message == recoverSentText) {
+            showDialog = true
+        }
     }
 
     Scaffold(
@@ -57,5 +61,16 @@ fun RecoverScreen(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+    if (showDialog) {
+        InfoDialog(
+            title = stringResource(R.string.recover_title),
+            message = stringResource(R.string.recover_sent),
+            confirmLabel = stringResource(R.string.back),
+            onDismiss = {
+                showDialog = false
+                onBackToLogin()
+            }
+        )
     }
 }

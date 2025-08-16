@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nutriweek.app.R
+import com.nutriweek.app.core.ui.InfoDialog
 import com.nutriweek.app.core.ui.PrimaryButton
 import com.nutriweek.app.core.ui.StandardTextField
 import com.nutriweek.app.feature_auth.presentation.RegisterViewModel
@@ -23,9 +24,12 @@ fun RegisterScreen(
     vm: RegisterViewModel = viewModel()
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
+    var showDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        vm.backToLogin.collect { onBackToLogin() }
+        vm.backToLogin.collect {
+            showDialog = true
+        }
     }
 
     Scaffold(
@@ -81,5 +85,16 @@ fun RegisterScreen(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+    if (showDialog) {
+        InfoDialog(
+            title = stringResource(R.string.register_title),
+            message = stringResource(R.string.recover_sent) /* o crea un string "Cuenta creada" */,
+            confirmLabel = stringResource(R.string.back),
+            onDismiss = {
+                showDialog = false
+                onBackToLogin()
+            }
+        )
     }
 }

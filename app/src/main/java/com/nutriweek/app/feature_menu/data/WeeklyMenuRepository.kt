@@ -110,7 +110,7 @@ class InMemoryWeeklyMenuRepository : WeeklyMenuRepository {
         id = "r5",
         title = "Pescado a la Plancha con Ensalada Mixta",
         timeMinutes = 18,
-        difficulty = Difficulty.EASY,
+        difficulty = Difficulty.HARD,
         ingredients = listOf(
             "2 filetes de pescado blanco",
             "Jugo de 1/2 limón",

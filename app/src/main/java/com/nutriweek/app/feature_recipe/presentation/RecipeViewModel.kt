@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nutriweek.app.core.model.Recipe
 import com.nutriweek.app.feature_menu.data.InMemoryWeeklyMenuRepository
-import com.nutriweek.app.feature_menu.data.WeeklyMenuRepository
 import com.nutriweek.app.feature_recipe.data.MenuRecipeRepository
 import com.nutriweek.app.feature_recipe.data.RecipeReadOnlyRepository
 import kotlinx.coroutines.flow.MutableStateFlow
