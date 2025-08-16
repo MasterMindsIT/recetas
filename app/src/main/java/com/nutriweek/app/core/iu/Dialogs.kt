@@ -1,4 +1,4 @@
-package com.nutriweek.app.core.ui
+package com.nutriweek.app.core.iu
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text

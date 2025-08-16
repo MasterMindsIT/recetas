@@ -12,9 +12,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nutriweek.app.R
-import com.nutriweek.app.core.ui.InfoDialog
-import com.nutriweek.app.core.ui.PrimaryButton
-import com.nutriweek.app.core.ui.StandardTextField
+import com.nutriweek.app.core.iu.InfoDialog
+import com.nutriweek.app.core.iu.PrimaryButton
+import com.nutriweek.app.core.iu.StandardTextField
 import com.nutriweek.app.feature_auth.presentation.RecoverViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

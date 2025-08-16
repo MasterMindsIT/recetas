@@ -24,8 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nutriweek.app.R
-import com.nutriweek.app.core.ui.EmptyState
-import com.nutriweek.app.core.ui.LoadingState
+import com.nutriweek.app.core.iu.EmptyState
+import com.nutriweek.app.core.iu.LoadingState
 import com.nutriweek.app.feature_recipe.presentation.RecipeViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)

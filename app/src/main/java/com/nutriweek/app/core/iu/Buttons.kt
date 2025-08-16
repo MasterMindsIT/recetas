@@ -1,4 +1,4 @@
-package com.nutriweek.app.core.ui
+package com.nutriweek.app.core.iu
 
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button

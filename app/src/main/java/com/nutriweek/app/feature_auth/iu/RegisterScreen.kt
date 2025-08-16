@@ -1,4 +1,4 @@
-package com.nutriweek.app.feature_auth.ui
+package com.nutriweek.app.feature_auth.iu
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -13,9 +13,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nutriweek.app.R
-import com.nutriweek.app.core.ui.InfoDialog
-import com.nutriweek.app.core.ui.PrimaryButton
-import com.nutriweek.app.core.ui.StandardTextField
+import com.nutriweek.app.core.iu.InfoDialog
+import com.nutriweek.app.core.iu.PrimaryButton
+import com.nutriweek.app.core.iu.StandardTextField
 import com.nutriweek.app.feature_auth.presentation.RegisterViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

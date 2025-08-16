@@ -1,4 +1,4 @@
-package com.nutriweek.app.feature_menu.ui
+package com.nutriweek.app.feature_menu.iu
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -25,7 +25,7 @@ import com.nutriweek.app.feature_menu.presentation.MenuViewModel
 import com.nutriweek.app.R
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import com.nutriweek.app.core.ui.ConfirmDialog
+import com.nutriweek.app.core.iu.ConfirmDialog
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
